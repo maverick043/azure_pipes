@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: macvlan-pod1
+  namespace: infra-services
+  annotations:
+    k8s.v1.cni.cncf.io/networks: macvlan-net
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ["sleep", "3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: macvlan-pod2
+  namespace: infra-services
+  annotations:
+    k8s.v1.cni.cncf.io/networks: macvlan-net
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ["sleep", "3600"]
