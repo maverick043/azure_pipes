@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: macvlan-pod1
+  namespace: infra-services
+  annotations:
+    k8s.v1.cni.cncf.io/networks: |
+      [{"name":"mgmt-vlan-1031","ips":["172.31.21.121/24"]}]
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ["sleep", "3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: macvlan-pod2
+  namespace: infra-services
+  annotations:
+    k8s.v1.cni.cncf.io/networks: |
+      [{"name":"mgmt-vlan-1031","ips":["172.31.21.122/24"]}]
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ["sleep", "3600"]
